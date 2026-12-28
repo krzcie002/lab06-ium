@@ -23,7 +23,7 @@ def test_split_data_respects_test_size(sample_df):
     )
 
     assert len(X_train) == 80
-    assert len(X_test) == 21
+    assert len(X_test) == 20
     assert len(y_train) == 80
     assert len(y_test) == 20
 
