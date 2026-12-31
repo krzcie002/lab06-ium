@@ -39,7 +39,7 @@ pipeline {
         stage('Build') {
             steps {
                 sh '''
-                    uv venv .venv
+                    uv venv --clear .venv
                     uv pip install --python .venv/bin/python -r requirements.txt
                 '''
             }
