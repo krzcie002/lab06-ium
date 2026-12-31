@@ -65,7 +65,11 @@ pipeline {
                     export VIRTUAL_ENV="$WORKSPACE/.venv"
                     export PATH="$VIRTUAL_ENV/bin:$PATH"
 
-                    uv run --no-project pytest -v tests/test_data_prep.py
+                    # Dodanie katalogu projektu do ścieżki importowania Pythona
+                    export PYTHONPATH="$WORKSPACE"
+
+                    # Uruchomienie testów
+                    uv run --no-project python -m pytest -v tests/test_data_prep.py
                 '''
             }
         }
