@@ -15,7 +15,8 @@ pipeline {
         DATA_PATH = 'data/wine.csv'
         TEST_SIZE = '0.2'
         RANDOM_SEED = '42'
-
+        //scieza z prawem zapisu
+        UV_CACHE_DIR = '/tmp/uv-cache'
         MODEL_TYPE = 'logistic_regression'
         MODEL_MAX_ITER = '1000'
         MODEL_C = '1.0'
