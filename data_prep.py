@@ -19,7 +19,7 @@ def get_required_env(name):
 
 # Parametry pobierane z .env
 DATA_PATH = get_required_env("DATA_PATH")
-TEST_SIZE =float(get_required_env("TEST_SIZE"))
+TEST_SIZE = float(get_required_env("TEST_SIZE"))
 RANDOM_SEED = int(get_required_env("RANDOM_SEED"))
 
 

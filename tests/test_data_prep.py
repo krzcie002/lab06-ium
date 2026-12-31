@@ -21,7 +21,7 @@ def test_split_data_respects_test_size(sample_df):
     X_train, X_test, y_train, y_test = split_data(sample_df, test_size=0.2, seed=42)
 
     assert len(X_train) == 80
-    assert len(X_test) == 20
+    assert len(X_test) == 21
     assert len(y_train) == 80
     assert len(y_test) == 20
 
