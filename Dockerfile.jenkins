@@ -1,0 +1,13 @@
+# Wykorzystanie obrazu z laboratorium 05
+FROM lab05-ml:1.0
+
+# Uprawnienia administratora na czas instalacji narzędzi
+USER root
+
+# Instalacja Git potrzebnego do checkout repozytorium
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Instalacja narzędzia uv
+RUN python -m pip install --no-cache-dir uv

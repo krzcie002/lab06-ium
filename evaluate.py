@@ -1,15 +1,10 @@
 import os
+
 import joblib
 from dotenv import load_dotenv
 from sklearn.metrics import accuracy_score, classification_report
 
-from data_prep import (
-    DATA_PATH,
-    TEST_SIZE,
-    RANDOM_SEED,
-    load_data,
-    split_data
-)
+from data_prep import DATA_PATH, RANDOM_SEED, TEST_SIZE, load_data, split_data
 
 # Wczytanie konfiguracji
 load_dotenv()
@@ -42,10 +37,8 @@ def evaluate_model():
     # Przygotowanie tych samych danych testowych
     df = load_data(DATA_PATH)
 
-    X_train, X_test, y_train, y_test = split_data(
-        df,
-        test_size=TEST_SIZE,
-        seed=RANDOM_SEED
+    _X_train, X_test, _y_train, y_test = split_data(
+        df, test_size=TEST_SIZE, seed=RANDOM_SEED
     )
 
     # Predykcja i obliczenie metryk

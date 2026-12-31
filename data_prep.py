@@ -1,4 +1,5 @@
 import os
+
 import pandas as pd
 from dotenv import load_dotenv
 from sklearn.model_selection import train_test_split
@@ -50,11 +51,7 @@ def split_data(df, test_size=TEST_SIZE, seed=RANDOM_SEED):
     y = df["target"]
 
     X_train, X_test, y_train, y_test = train_test_split(
-        X,
-        y,
-        test_size=test_size,
-        random_state=seed,
-        stratify=y
+        X, y, test_size=test_size, random_state=seed, stratify=y
     )
 
     return X_train, X_test, y_train, y_test

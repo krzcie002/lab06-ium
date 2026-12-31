@@ -1,17 +1,12 @@
 import os
+
 import joblib
 from dotenv import load_dotenv
+from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
 
-from data_prep import (
-    DATA_PATH,
-    TEST_SIZE,
-    RANDOM_SEED,
-    load_data,
-    split_data
-)
+from data_prep import DATA_PATH, RANDOM_SEED, TEST_SIZE, load_data, split_data
 
 # Wczytanie konfiguracji
 load_dotenv()
@@ -42,21 +37,24 @@ def train_model():
 
     df = load_data(DATA_PATH)
 
-    X_train, X_test, y_train, y_test = split_data(
-        df,
-        test_size=TEST_SIZE,
-        seed=RANDOM_SEED
+    X_train, X_test, y_train, _y_test = split_data(
+        df, test_size=TEST_SIZE, seed=RANDOM_SEED
     )
 
-    model = Pipeline([
-        ("scaler", StandardScaler()),
-        ("classifier", LogisticRegression(
-            max_iter=MODEL_MAX_ITER,
-            C=MODEL_C,
-            solver=MODEL_SOLVER,
-            random_state=RANDOM_SEED
-        ))
-    ])
+    model = Pipeline(
+        [
+            ("scaler", StandardScaler()),
+            (
+                "classifier",
+                LogisticRegression(
+                    max_iter=MODEL_MAX_ITER,
+                    C=MODEL_C,
+                    solver=MODEL_SOLVER,
+                    random_state=RANDOM_SEED,
+                ),
+            ),
+        ]
+    )
 
     model.fit(X_train, y_train)
 
